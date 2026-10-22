@@ -1,8 +1,8 @@
 class Morph < Formula
   desc "Terminal-native multimodal AI agent written in pure C"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/refs/tags/v0.3.13.tar.gz"
-  sha256 "75d9ee50b039f1341936e3be65ba129d0c328f453790625d956e866f22862c99"
+  url "https://github.com/oxUnd/morph/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "77a9db9111d6cb2080dfd884309c09bf82e66f23ad2cea5edc405b639991f1ac"
   license :cannot_represent
 
   depends_on "cmake" => :build
@@ -13,12 +13,12 @@ class Morph < Formula
   depends_on "gettext"
   depends_on "glib"
   depends_on "harfbuzz"
-  depends_on "libuv"
   depends_on "morph-editor"
   depends_on "mpv"
   depends_on "pango"
   depends_on "sqlite"
   depends_on "vips"
+  depends_on "webp"
   depends_on "readline" => :recommended
 
   resource "mathjax-c" do
@@ -89,7 +89,7 @@ class Morph < Formula
   end
 
   test do
-    assert_match "0.3.13", shell_output("#{bin}/morph --version")
+    assert_match "0.4.0", shell_output("#{bin}/morph --version")
     assert_path_exists bin/"morph-js-runner"
     assert_path_exists pkgshare/"fonts/STIXTwoMath-Regular.ttf"
     assert_path_exists pkgshare/"tiktoken/o200k_base.tiktoken"
