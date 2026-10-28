@@ -1,8 +1,8 @@
 class Morph < Formula
   desc "Terminal-native multimodal AI agent written in pure C"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "77a9db9111d6cb2080dfd884309c09bf82e66f23ad2cea5edc405b639991f1ac"
+  url "https://github.com/oxUnd/morph/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "781f3d566e4e6ae247c0fd819eab1b5781b297203a0b1b1456577bd0afbfe0e3"
   license :cannot_represent
 
   depends_on "cmake" => :build
@@ -13,6 +13,7 @@ class Morph < Formula
   depends_on "gettext"
   depends_on "glib"
   depends_on "harfbuzz"
+  depends_on "libxml2"
   depends_on "morph-editor"
   depends_on "mpv"
   depends_on "pango"
@@ -27,8 +28,8 @@ class Morph < Formula
   end
 
   resource "morph-markdown" do
-    url "https://github.com/oxUnd/morph-markdown/archive/fa5f8351d05f1cf3577e79411a34794d361561fe.tar.gz"
-    sha256 "9e4d9e2545f458035e9dfe4511b0724641744066c76b804867282d93d6590be9"
+    url "https://github.com/oxUnd/morph-markdown/archive/25a7f883c209568fb959757e17bf07f0926fab29.tar.gz"
+    sha256 "3829d8805fad13c8ac0f34296151ad3653d3b161a2f18f2d86a6a4078b7795cf"
   end
 
   resource "quickjs" do
@@ -89,8 +90,11 @@ class Morph < Formula
   end
 
   test do
-    assert_match "0.4.0", shell_output("#{bin}/morph --version")
+    assert_match "0.4.1", shell_output("#{bin}/morph --version")
     assert_path_exists bin/"morph-js-runner"
+    assert_path_exists pkgshare/"morph-logo.png"
+    assert_path_exists pkgshare/"share/share.css"
+    assert_path_exists pkgshare/"share/share.js"
     assert_path_exists pkgshare/"fonts/STIXTwoMath-Regular.ttf"
     assert_path_exists pkgshare/"tiktoken/o200k_base.tiktoken"
     assert_path_exists pkgshare/"skills/morph-usage/SKILL.md"
