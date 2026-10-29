@@ -1,9 +1,11 @@
 class Morph < Formula
   desc "Terminal-native multimodal AI agent written in pure C"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "781f3d566e4e6ae247c0fd819eab1b5781b297203a0b1b1456577bd0afbfe0e3"
+  url "https://github.com/oxUnd/morph/archive/a37534391bae4d36f2dba6afccd1aa8b032f268a.tar.gz"
+  version "0.4.2"
+  sha256 "5851b6b0ae8dfd9308a56ddc563cbbfd86391d09eba23467bf5b00e914a0b3f4"
   license :cannot_represent
+  revision 1
 
   depends_on "cmake" => :build
   depends_on "pkg-config" => :build
@@ -90,7 +92,7 @@ class Morph < Formula
   end
 
   test do
-    assert_match "0.4.1", shell_output("#{bin}/morph --version")
+    assert_match "0.4.2", shell_output("#{bin}/morph --version")
     assert_path_exists bin/"morph-js-runner"
     assert_path_exists pkgshare/"morph-logo.png"
     assert_path_exists pkgshare/"share/share.css"
@@ -98,5 +100,7 @@ class Morph < Formula
     assert_path_exists pkgshare/"fonts/STIXTwoMath-Regular.ttf"
     assert_path_exists pkgshare/"tiktoken/o200k_base.tiktoken"
     assert_path_exists pkgshare/"skills/morph-usage/SKILL.md"
+    assert_match "max_wait_ms = 600000", (pkgshare/"morph.txt").read
+    assert_match "max_wait_ms = 600000", (pkgshare/"skills/morph-usage/references/configuration.md").read
   end
 end
