@@ -1,9 +1,9 @@
 class Morph < Formula
   desc "Terminal-native multimodal AI agent written in pure C"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/17b3971d9039b07c95c949aa50d3dac63ee9570c.tar.gz"
-  version "0.5.0"
-  sha256 "7ea22377741c7abf5b79e8ede07e178ce9ca6990a99dc941149cd6bf1d4a4d5c"
+  url "https://github.com/oxUnd/morph/archive/3ccb698fcf2f9853bfca7f3d415339a65d853868.tar.gz"
+  version "0.5.2"
+  sha256 "8a03370ee47034fd3237da4f4aa137ea85b35cf55bb46a9f099ff3a28f79c18e"
   license :cannot_represent
 
   depends_on "cmake" => :build
@@ -14,14 +14,15 @@ class Morph < Formula
   depends_on "gettext"
   depends_on "glib"
   depends_on "harfbuzz"
+  depends_on "libuv"
   depends_on "libxml2"
   depends_on "morph-editor"
   depends_on "mpv"
   depends_on "pango"
+  depends_on "readline"
   depends_on "sqlite"
   depends_on "vips"
   depends_on "webp"
-  depends_on "readline" => :recommended
 
   resource "mathjax-c" do
     url "https://github.com/oxUnd/mathjax-c/archive/ea692adccc0eb56ac53261c5880d93094d22e43e.tar.gz"
@@ -29,8 +30,23 @@ class Morph < Formula
   end
 
   resource "morph-markdown" do
-    url "https://github.com/oxUnd/morph-markdown/archive/59329bf976b19c1a5c09f89f378d500ac72503f5.tar.gz"
-    sha256 "715d6264cf5da485c5c46ea29a9f6471cf3204ce09bf1e83fa7a619b3edbb881"
+    url "https://github.com/oxUnd/morph-markdown/archive/785ad7fa38c7d61b0f8b41f1a9a9bc5ea6e213ea.tar.gz"
+    sha256 "22898429c6d88c3af825eb24001a91f01270e930f09dbd71012bfa69926f1852"
+  end
+
+  resource "libunibreak" do
+    url "https://github.com/adah1972/libunibreak/archive/32555542453f59101356ecbb8686f5e198f92b62.tar.gz"
+    sha256 "296ee3570596aba4f24b5abf42a3be139f7f8a61f4cc953c2602e26bda7305cb"
+  end
+
+  resource "nbase" do
+    url "https://codeberg.org/oxund/nothing.git",
+        revision: "fe8cd34e7bf0b401f553eb908794dbb5f2c6c7a3"
+  end
+
+  resource "nothing-tui" do
+    url "https://codeberg.org/oxund/nothing-tui.git",
+        revision: "705095d25ca3c876635555e1618aaa95732b08b8"
   end
 
   resource "quickjs" do
@@ -68,7 +84,7 @@ class Morph < Formula
     resource("morph-markdown").stage buildpath/"fronts/morph-markdown"
 
     fetchcontent_dir = buildpath/"homebrew-fetchcontent"
-    %w[quickjs wasm3 blake3 tree-sitter tree-sitter-bash cmark-gfm].each do |name|
+    %w[quickjs wasm3 blake3 tree-sitter tree-sitter-bash cmark-gfm libunibreak nbase nothing-tui].each do |name|
       resource(name).stage fetchcontent_dir/name
     end
 
@@ -80,9 +96,14 @@ class Morph < Formula
                     "-DFETCHCONTENT_SOURCE_DIR_TREE_SITTER=#{fetchcontent_dir}/tree-sitter",
                     "-DFETCHCONTENT_SOURCE_DIR_TREE_SITTER_BASH=#{fetchcontent_dir}/tree-sitter-bash",
                     "-DFETCHCONTENT_SOURCE_DIR_CMARK-GFM=#{fetchcontent_dir}/cmark-gfm",
+                    "-DFETCHCONTENT_SOURCE_DIR_NBASE=#{fetchcontent_dir}/nbase",
+                    "-DFETCHCONTENT_SOURCE_DIR_NOTHING_TUI=#{fetchcontent_dir}/nothing-tui",
+                    "-DNT_UNIBREAK_SOURCE_DIR=#{fetchcontent_dir}/libunibreak",
                     *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
+    pkgshare.install fetchcontent_dir/"nbase/LICENSE" => "LICENSE.nbase"
+    pkgshare.install fetchcontent_dir/"libunibreak/LICENCE" => "LICENSE.libunibreak"
 
     rm bin/"cmark-gfm"
     rm_r include
@@ -91,8 +112,9 @@ class Morph < Formula
   end
 
   test do
-    assert_match "0.5.0", shell_output("#{bin}/morph --version")
+    assert_match "0.5.2", shell_output("#{bin}/morph --version")
     assert_path_exists bin/"morph-js-runner"
+    assert_path_exists pkgshare/"LICENSE.nbase"
     assert_path_exists pkgshare/"morph-logo.png"
     assert_path_exists pkgshare/"share/share.css"
     assert_path_exists pkgshare/"share/share.js"
