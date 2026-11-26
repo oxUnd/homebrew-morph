@@ -1,10 +1,11 @@
 class Morph < Formula
   desc "Terminal-native multimodal AI agent written in pure C"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/3ccb698fcf2f9853bfca7f3d415339a65d853868.tar.gz"
+  url "https://github.com/oxUnd/morph/archive/ad456c0da544c22102172e65f5084e10cb8c3845.tar.gz"
   version "0.5.2"
-  sha256 "8a03370ee47034fd3237da4f4aa137ea85b35cf55bb46a9f099ff3a28f79c18e"
+  sha256 "626690758faeb84e3aace27182e832cae1d511ea28cce03ed8a86f4bb90ceea4"
   license :cannot_represent
+  revision 1
 
   depends_on "cmake" => :build
   depends_on "pkg-config" => :build
@@ -41,12 +42,17 @@ class Morph < Formula
 
   resource "nbase" do
     url "https://codeberg.org/oxund/nothing.git",
-        revision: "fe8cd34e7bf0b401f553eb908794dbb5f2c6c7a3"
+        revision: "93e57eeb4855b262f5f5f1c702570c2d55972504"
+  end
+
+  resource "nothing-orm" do
+    url "https://codeberg.org/oxund/nothing-orm.git",
+        revision: "46115ce4b1cae9e1a9b68f52b1f8ebd85c4779a3"
   end
 
   resource "nothing-tui" do
     url "https://codeberg.org/oxund/nothing-tui.git",
-        revision: "705095d25ca3c876635555e1618aaa95732b08b8"
+        revision: "9f39b296d40a9a3de058cc7b8303c5732ce77377"
   end
 
   resource "quickjs" do
@@ -81,10 +87,12 @@ class Morph < Formula
 
   def install
     resource("mathjax-c").stage buildpath/"vendor/mathjax-c"
-    resource("morph-markdown").stage buildpath/"fronts/morph-markdown"
 
     fetchcontent_dir = buildpath/"homebrew-fetchcontent"
-    %w[quickjs wasm3 blake3 tree-sitter tree-sitter-bash cmark-gfm libunibreak nbase nothing-tui].each do |name|
+    %w[
+      quickjs wasm3 blake3 tree-sitter tree-sitter-bash cmark-gfm libunibreak
+      morph-markdown nbase nothing-orm nothing-tui
+    ].each do |name|
       resource(name).stage fetchcontent_dir/name
     end
 
@@ -96,7 +104,9 @@ class Morph < Formula
                     "-DFETCHCONTENT_SOURCE_DIR_TREE_SITTER=#{fetchcontent_dir}/tree-sitter",
                     "-DFETCHCONTENT_SOURCE_DIR_TREE_SITTER_BASH=#{fetchcontent_dir}/tree-sitter-bash",
                     "-DFETCHCONTENT_SOURCE_DIR_CMARK-GFM=#{fetchcontent_dir}/cmark-gfm",
+                    "-DFETCHCONTENT_SOURCE_DIR_MORPH_MARKDOWN=#{fetchcontent_dir}/morph-markdown",
                     "-DFETCHCONTENT_SOURCE_DIR_NBASE=#{fetchcontent_dir}/nbase",
+                    "-DFETCHCONTENT_SOURCE_DIR_NOTHING_ORM=#{fetchcontent_dir}/nothing-orm",
                     "-DFETCHCONTENT_SOURCE_DIR_NOTHING_TUI=#{fetchcontent_dir}/nothing-tui",
                     "-DNT_UNIBREAK_SOURCE_DIR=#{fetchcontent_dir}/libunibreak",
                     *std_cmake_args
