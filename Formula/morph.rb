@@ -1,11 +1,11 @@
 class Morph < Formula
   desc "Terminal-native multimodal AI agent written in pure C"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/ad456c0da544c22102172e65f5084e10cb8c3845.tar.gz"
+  url "https://github.com/oxUnd/morph/archive/7807b37d26ef0959d7982d21aa7687b3df867e4e.tar.gz"
   version "0.5.2"
-  sha256 "626690758faeb84e3aace27182e832cae1d511ea28cce03ed8a86f4bb90ceea4"
+  sha256 "fcc8192a11c5edb141445ded5f34916fe0ff526a869e54dccdaaeb51cdcdb302"
   license :cannot_represent
-  revision 1
+  revision 2
 
   depends_on "cmake" => :build
   depends_on "pkg-config" => :build
@@ -31,8 +31,8 @@ class Morph < Formula
   end
 
   resource "morph-markdown" do
-    url "https://github.com/oxUnd/morph-markdown/archive/785ad7fa38c7d61b0f8b41f1a9a9bc5ea6e213ea.tar.gz"
-    sha256 "22898429c6d88c3af825eb24001a91f01270e930f09dbd71012bfa69926f1852"
+    url "https://github.com/oxUnd/morph-markdown/archive/ba72882ac8671be2a5fd91db89605b561d879954.tar.gz"
+    sha256 "6c39f64efee28d871006360e00b20501ec6ab376ee784e102d2db8bcd42a067a"
   end
 
   resource "libunibreak" do
@@ -52,7 +52,7 @@ class Morph < Formula
 
   resource "nothing-tui" do
     url "https://codeberg.org/oxund/nothing-tui.git",
-        revision: "9f39b296d40a9a3de058cc7b8303c5732ce77377"
+        revision: "4e42538567360937656729e1def2492dd10c36da"
   end
 
   resource "quickjs" do
