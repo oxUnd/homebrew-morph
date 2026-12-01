@@ -1,11 +1,9 @@
 class Morph < Formula
   desc "Terminal-native multimodal AI agent written in pure C"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/7807b37d26ef0959d7982d21aa7687b3df867e4e.tar.gz"
-  version "0.5.2"
-  sha256 "fcc8192a11c5edb141445ded5f34916fe0ff526a869e54dccdaaeb51cdcdb302"
+  url "https://github.com/oxUnd/morph/archive/refs/tags/v0.5.3.tar.gz"
+  sha256 "58eaa672f827d9d7d8e062f3cd3c572266e68d4b7a47fed4d6ce9a5084bba96e"
   license :cannot_represent
-  revision 2
 
   depends_on "cmake" => :build
   depends_on "pkg-config" => :build
@@ -122,7 +120,7 @@ class Morph < Formula
   end
 
   test do
-    assert_match "0.5.2", shell_output("#{bin}/morph --version")
+    assert_match "0.5.3", shell_output("#{bin}/morph --version")
     assert_path_exists bin/"morph-js-runner"
     assert_path_exists pkgshare/"LICENSE.nbase"
     assert_path_exists pkgshare/"morph-logo.png"
