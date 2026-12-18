@@ -1,9 +1,9 @@
 class MorphFastcgi < Formula
   desc "FastCGI backend, Web console and Canvas relay for Morph"
   homepage "https://github.com/oxUnd/morph"
-  url "https://github.com/oxUnd/morph/archive/fdb4b7dc9f73abebc5f823990901e07efdd76332.tar.gz"
-  version "0.5.3.1"
-  sha256 "f7660efba0dfa4c245a967c96890d1ca7d5f27294bcf7b44e26cd3356f28893f"
+  url "https://github.com/oxUnd/morph/archive/dec4fa7711e0c7702c2ecbb179813b722d88ebd6.tar.gz"
+  version "0.5.3.2"
+  sha256 "d43017d5081badbb6a5a5efa0c20313f02675745fbc50be5274601d7f67bd630"
   license :cannot_represent
 
   depends_on "cmake" => :build
@@ -133,13 +133,15 @@ class MorphFastcgi < Formula
     (libexec/"bin/nginx").make_relative_symlink formula_opt_bin("nginx")/"nginx"
     inreplace libexec/"nginx.conf", "/etc/nginx/", "#{etc}/nginx/"
     inreplace "scripts/morph-web.py", "#!/usr/bin/env python3", "#!#{formula_opt_bin("python@3.14")}/python3.14"
+    libexec.install "scripts/morph_web_ports.py"
+    libexec.install "scripts/morph_config_env.py"
     libexec.install "scripts/morph-web.py" => "morph-web"
     bin.install_symlink libexec/"bin/morph-fastcgi", libexec/"morph-web"
   end
 
   def caveats
     <<~EOS
-      Run morph-web start, then open http://127.0.0.1:8080.
+      Run morph-web start and open the reported URL (normally http://127.0.0.1:38271).
       Use morph-web status or morph-web stop to manage the local service.
       Configuration and data live under ~/.morph/web.
       The morph-fastcgi executable speaks FastCGI, not HTTP.
@@ -147,6 +149,8 @@ class MorphFastcgi < Formula
   end
 
   test do
+    assert_path_exists libexec/"morph_web_ports.py"
+    assert_path_exists libexec/"morph_config_env.py"
     assert_path_exists libexec/"bin/morph-js-runner"
     assert_path_exists libexec/"share/morph/tiktoken/o200k_base.tiktoken"
     assert_path_exists libexec/"share/morph/skills/morph-usage/SKILL.md"
@@ -155,7 +159,8 @@ class MorphFastcgi < Formula
     assert_match "fastcgi stopped", shell_output("#{bin}/morph-web status", 1)
     port = free_port
     ENV["MORPH_WEB_PORT"] = port.to_s
-    ENV["MORPH_CANVAS_PORT"] = free_port.to_s
+    # The relay must find a different port without disturbing the Web address.
+    ENV["MORPH_CANVAS_PORT"] = port.to_s
     begin
       assert_match "127.0.0.1:#{port} healthy", shell_output("#{bin}/morph-web start")
       assert_match "healthy", shell_output("#{bin}/morph-web status")

@@ -27,14 +27,19 @@ morph-web status
 ```
 
 Skip the trust command on older Homebrew releases without it. Open the
-reported address (default `http://127.0.0.1:8080`) to set up the first account.
+reported address to set up the first account. Fresh installs prefer loopback
+ports 38271 for Web and 38281 for Canvas. The helper finds alternatives if
+needed and remembers working ports. In Morph.app, **Start Web** loads saved
+keys for the Web config before starting FastCGI. Hover over or click the
+status symbol for ports, **View Log** and **Stop Web**. **Updates…** checks
+both Homebrew packages. Local builds remain separate.
 The package includes the FastCGI backend, Web assets and Canvas relay. Use
 `morph-web stop` before upgrades, then `morph-web start`. The raw
 `morph-fastcgi` executable requires a FastCGI gateway.
 
 Configuration and data live in `~/.morph/web`. When an existing
 `~/.morph/web/service` controller is present, `morph-web` delegates to it.
-See the [Web manual](https://github.com/oxUnd/morph/blob/fdb4b7dc9f73abebc5f823990901e07efdd76332/docs/morph-fastcgi.txt)
+See the [Web manual](https://github.com/oxUnd/morph/blob/dec4fa7711e0c7702c2ecbb179813b722d88ebd6/docs/morph-fastcgi.txt)
 for service settings, ports and logs.
 
 ## Documentation
